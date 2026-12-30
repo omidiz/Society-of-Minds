@@ -1,0 +1,34 @@
+[project]
+name = "society-of-minds"
+version = "0.1.0"
+description = "A small virtual town of AI characters whose every run can be replayed, costed and compared against a control."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.10",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+som = "som.cli:main"
+
+[dependency-groups]
+dev = ["hypothesis>=6.120", "pytest>=8.3", "ruff>=0.9"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/som"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+# Persian text legitimately uses characters that look like Latin punctuation.
+lint.ignore = ["RUF001", "RUF002", "RUF003"]
+lint.select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]

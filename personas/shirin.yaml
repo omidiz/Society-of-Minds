@@ -1,0 +1,10 @@
+id: shirin
+name: {fa: شیرین, en: Shirin}
+age: 37
+job: cook
+traits: {sociability: 75, generosity: 50, ambition: 60, skepticism: 45}
+goal: می‌خواهد آشپزخانه‌اش مرکز رفت‌وآمد شهر شود.
+background: آشپز خانه‌ای بزرگ بوده و حالا برای خودش کار می‌کند. به کسی که بدقولی کند دوباره جنس نمی‌دهد.
+likes: مهمان و طعم تازه
+dislikes: بدقولی و اسراف
+speech: شوخ و حاضرجواب

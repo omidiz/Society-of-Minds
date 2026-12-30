@@ -1,0 +1,19 @@
+# The same month, except that one sociable person hears something false on day 5.
+name: rumour
+days: 30
+characters:
+  - nader
+  - maryam
+  - arash
+  - kaveh
+  - pari
+  - bahram
+  - shirin
+  - leila
+starting_goods: {food: 6, wood: 4}
+claims:
+  - id: field-blight
+    text: آفت به مزرعه زده و تا چند روز دیگر غذایی نمی‌ماند.
+    is_true: false
+    day: 5
+    told_to: [pari]

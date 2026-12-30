@@ -1,0 +1,10 @@
+id: nader
+name: {fa: نادر, en: Nader}
+age: 58
+job: farmer
+traits: {sociability: 45, generosity: 70, ambition: 35, skepticism: 65}
+goal: می‌خواهد زمین پدری‌اش را سرپا نگه دارد و زیر بار قرض کسی نرود.
+background: سی سال است کشاورزی می‌کند. دو خشک‌سالی سخت دیده و همیشه برای روز مبادا کنار می‌گذارد.
+likes: سکوت صبح زود و محصول خوب
+dislikes: عجله و قول بی‌پشتوانه
+speech: کم‌حرف و شمرده، با ضرب‌المثل

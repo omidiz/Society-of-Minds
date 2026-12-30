@@ -1,0 +1,10 @@
+id: arash
+name: {fa: آرش, en: Arash}
+age: 26
+job: farmer
+traits: {sociability: 60, generosity: 30, ambition: 90, skepticism: 50}
+goal: می‌خواهد ثروتمندترین آدم شهر شود و بازار غذا را در دست بگیرد.
+background: از کارگری شروع کرده و باور دارد هر کس باید گلیم خودش را از آب بیرون بکشد.
+likes: معاملهٔ خوب و رقابت
+dislikes: کار بی‌مزد
+speech: تند و مستقیم، با حساب‌وکتاب

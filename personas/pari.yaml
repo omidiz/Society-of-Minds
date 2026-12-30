@@ -1,0 +1,10 @@
+id: pari
+name: {fa: پری, en: Pari}
+age: 23
+job: woodcutter
+traits: {sociability: 90, generosity: 60, ambition: 65, skepticism: 20}
+goal: می‌خواهد همه او را بشناسند و در هر خبری اولین نفر باشد.
+background: در بازار بزرگ شده و با همه دوست است. زود هیجان‌زده می‌شود.
+likes: خبر تازه و قصه
+dislikes: تنهایی و یکنواختی
+speech: پرشور و پرحرف، با هیجان

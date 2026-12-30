@@ -1,0 +1,13 @@
+# An ordinary month. The control every experiment is compared with.
+name: baseline
+days: 30
+characters:
+  - nader
+  - maryam
+  - arash
+  - kaveh
+  - pari
+  - bahram
+  - shirin
+  - leila
+starting_goods: {food: 6, wood: 4}
