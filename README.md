@@ -21,21 +21,47 @@ The point is less the town than what makes it trustworthy as an experiment:
 
 ## Try it
 
-You need [uv](https://docs.astral.sh/uv/). No account, API key or database is needed.
+You need [uv](https://docs.astral.sh/uv/). This part needs no account, API key or database.
 
 ```bash
 uv sync
 uv run som run scenarios/rumour.yaml --seed 7
-uv run som show runs/<file>.jsonl --day 6
+uv run som show runs/<run> --day 6
 ```
 
-`som run` prints a summary and writes the log. `som show` checks the log against its
+`som run` prints a summary and keeps the run in a folder. `som show` checks the log against its
 fingerprint and tells the story in Persian.
 
 Add `--llm fake` to send every decision through the language-model path: prompt, strict parsing,
 one retry, safe fallback. An offline stand-in answers in place of a real model.
 
-To store runs in PostgreSQL as well:
+## Use a real model for free
+
+Cloudflare Workers AI gives every account 10,000 neurons a day at no charge. In the dashboard open
+Workers AI, choose *Use REST API* and create a *Workers AI API Token*. Copy `.env.example` to
+`.env`, fill in the account id and the token, then compare the models in
+[models.yaml](models.yaml) on thirty fixed situations:
+
+```bash
+uv run --env-file .env som bench gemma-4-26b glm-4.7-flash gpt-oss-20b --first 1 --name trial
+uv run --env-file .env som bench gemma-4-26b glm-4.7-flash gpt-oss-20b
+```
+
+The first command asks only two questions per model, to see that everything works. The second
+writes `runs/bench/blind.md`, where the answers stand side by side without the models' names.
+
+```bash
+uv run --env-file .env som run scenarios/rumour.yaml --llm gemma-4-26b --days 3
+uv run som replay runs/<run>
+```
+
+`som replay` repeats the run from its recorded answers, without network or cost. Spending stops
+below 9,500 neurons a UTC day; `--limit` changes that and `som usage` shows the total. A run that
+stops there continues the next day with `som resume runs/<run>`. On a paid Workers plan anything
+above the free allowance is charged, so keep the limit.
+
+## Store runs in PostgreSQL
+
 
 ```bash
 docker compose up -d --wait
@@ -49,7 +75,7 @@ export SOM_DATABASE_URL=postgresql://som:som@localhost:5432/som
 | 0 | Project skeleton and CI | done |
 | 1 | Town engine and event log | done |
 | 2 | Rule-based characters, offline model stand-in, `som run` | done |
-| 3 | Real models on free tiers, daily budget, record and replay | next |
+| 3 | Real models on a free tier, daily budget, record and replay | built, not yet tried with a real model |
 | 4 | Model-driven characters with LangGraph | |
 | 5 | Long-term memory, reflection, persona consistency | |
 | 6 | Forking a run, and the rumour experiment | |

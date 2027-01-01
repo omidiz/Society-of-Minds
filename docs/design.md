@@ -54,6 +54,32 @@ for once more with the reason, and then replaced by a safe default. The log reco
 happened. The fake provider reads the very prompt a real model would get, and a test checks that it
 leads to the same town as the rules do. This shows that the prompt holds enough to act on.
 
+## Cost and repetition
+
+```
+LanguageModelPolicy ─► Cassette ─► Budgeted ─► provider
+```
+
+- **Cassette** keeps every answer, filed under a hash of the model, its settings and the exact
+  prompt. A service's `seed` is only a best effort, so this is what makes a run repeatable.
+  Resuming is the same thing: the run starts again from day one, takes the recorded answers, and
+  asks the model only for the rest. If a prompt no longer matches the recording, it stops with an
+  error and never mixes old and new answers.
+- **Budgeted** works out the most a call could cost before making it, and refuses if that could
+  pass the day's limit. A token is at least one byte, so the estimate errs on the high side. The
+  total is kept per machine; Cloudflare's own count stays the final word.
+- **One run, one model.** When the allowance ends, the run waits. Switching to another model half
+  way would leave a result that belongs to neither.
+
+Repetition has three meanings here. The engine is deterministic for a seed. A recorded run replays
+exactly. Asking a real model again gives a different run, which is why experiments need several.
+
+## Choosing a model
+
+`som bench` puts the same thirty situations to each model: valid answers, actions the rules allow,
+news it was asked to judge and did, pure Persian script, and cost. Natural Persian and staying in
+character are left to people, on a sheet that hides the names.
+
 ## Known limits
 
 - Rule-based characters pass news on and judge it, but believing it does not change how they work

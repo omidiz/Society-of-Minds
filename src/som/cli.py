@@ -12,6 +12,7 @@ import argparse
 import sys
 from collections.abc import Callable
 from datetime import UTC, datetime
+from io import TextIOWrapper
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -36,7 +37,7 @@ from som.llm.budget import DAILY_LIMIT, Ledger
 from som.llm.cassette import Cassette, read_calls
 from som.llm.models import load_models
 from som.llm.providers.fake import FakeProvider
-from som.llm.types import ModelStopped, QuotaExhausted
+from som.llm.types import ModelStopped, ModelUnavailable, QuotaExhausted
 from som.storage.jsonl import RunFolder
 from som.story import tell
 
@@ -94,6 +95,8 @@ def main() -> None:
     usage.set_defaults(action=_usage)
 
     arguments = parser.parse_args()
+    if isinstance(sys.stdout, TextIOWrapper):  # Persian must survive a redirect on Windows
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         arguments.action(arguments)
     except ModelStopped as stop:
@@ -198,10 +201,16 @@ def _bench(arguments: argparse.Namespace) -> None:
         live = FakeProvider(1) if spec is None else paid_provider(spec, _spending(arguments))
         calls = Cassette(folder / f"{name}.jsonl", identity(name, spec), live)
         mind = LanguageModelPolicy(calls)
-        decisions = {case.id: bench.answer(case, mind) for case in cases}
+        try:
+            decisions = {case.id: bench.answer(case, mind) for case in cases}
+        except ModelUnavailable as problem:
+            print(f"skipped {name}: {problem}", file=sys.stderr)
+            continue
         scores = [bench.score(case, decisions[case.id]) for case in cases]
         summaries[name] = bench.summarise(scores, calls, spec)
         answers[name] = {case: bench.readable(decision) for case, decision in decisions.items()}
+    if not summaries:
+        raise ModelUnavailable("no model could be compared")
     bench.write_report(folder, cases, summaries, answers)
 
     width = max(len(name) for name in summaries) + 2

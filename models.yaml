@@ -1,5 +1,6 @@
 # Models a run may use: `som run --llm <name>`. Prices are neurons per million tokens, from
 # https://developers.cloudflare.com/workers-ai/platform/pricing/ (January 2027).
+# Reasoning is billed as output, so it is turned off or down. Not yet confirmed with real calls.
 gemma-4-26b:
   url: &cloudflare https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions
   model: "@cf/google/gemma-4-26b-a4b-it"
@@ -7,7 +8,7 @@ gemma-4-26b:
   neurons_per_million_input: 9091
   neurons_per_million_output: 27273
   max_output_tokens: 1500
-  options: {temperature: 0.8}
+  options: {temperature: 0.8, chat_template_kwargs: {enable_thinking: false}}
 
 glm-4.7-flash:
   url: *cloudflare
@@ -16,7 +17,7 @@ glm-4.7-flash:
   neurons_per_million_input: 5500
   neurons_per_million_output: 36400
   max_output_tokens: 1500
-  options: {temperature: 0.8}
+  options: {temperature: 0.8, chat_template_kwargs: {enable_thinking: false}}
 
 gpt-oss-20b:
   url: *cloudflare
@@ -25,4 +26,4 @@ gpt-oss-20b:
   neurons_per_million_input: 18182
   neurons_per_million_output: 27273
   max_output_tokens: 1500
-  options: {temperature: 0.8}
+  options: {temperature: 0.8, reasoning_effort: low}
