@@ -16,8 +16,11 @@ class PostgresStore:
         with self._connection.transaction():
             self._connection.execute((files("som.storage") / "schema.sql").read_bytes())
             self._connection.execute(
-                "INSERT INTO runs (id, header) VALUES (%s, %s)", (run_id, header.model_dump_json())
+                "INSERT INTO runs (id, header) VALUES (%s, %s) ON CONFLICT (id) DO NOTHING",
+                (run_id, header.model_dump_json()),
             )
+            # A resumed run relives its first days, so it writes them again.
+            self._connection.execute("DELETE FROM events WHERE run_id = %s", (run_id,))
 
     def append(self, event: Event) -> None:
         self._pending.append(event)

@@ -7,21 +7,19 @@ from som.agents.rule_based import RuleBasedPolicy
 from som.engine.actions import DayPlan, Rest
 from som.engine.state import Belief
 from som.llm.providers.fake import FakeProvider
-from som.llm.types import ModelRequest
+from som.llm.types import ModelReply, ModelRequest
 
 
 class Scripted:
     """Answers with the given texts, one per call, and remembers what it was asked."""
 
-    name = "scripted"
-
     def __init__(self, *answers: str) -> None:
         self._answers = list(answers)
         self.requests: list[ModelRequest] = []
 
-    def complete(self, request: ModelRequest) -> str:
+    def complete(self, request: ModelRequest) -> ModelReply:
         self.requests.append(request)
-        return self._answers.pop(0)
+        return ModelReply(self._answers.pop(0))
 
 
 PEOPLE = {"ali": persona("ali"), "sara": persona("sara")}
@@ -56,13 +54,11 @@ def test_no_prompt_reveals_that_the_news_is_false():
 
 
 class Recorder:
-    name = "recorder"
-
     def __init__(self, inner: FakeProvider) -> None:
         self._inner = inner
         self.prompts: list[str] = []
 
-    def complete(self, request: ModelRequest) -> str:
+    def complete(self, request: ModelRequest) -> ModelReply:
         self.prompts.append(request.system + request.prompt)
         return self._inner.complete(request)
 

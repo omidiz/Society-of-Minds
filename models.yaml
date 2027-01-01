@@ -1,0 +1,28 @@
+# Models a run may use: `som run --llm <name>`. Prices are neurons per million tokens, from
+# https://developers.cloudflare.com/workers-ai/platform/pricing/ (January 2027).
+gemma-4-26b:
+  url: &cloudflare https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions
+  model: "@cf/google/gemma-4-26b-a4b-it"
+  token_variable: CLOUDFLARE_API_TOKEN
+  neurons_per_million_input: 9091
+  neurons_per_million_output: 27273
+  max_output_tokens: 1500
+  options: {temperature: 0.8}
+
+glm-4.7-flash:
+  url: *cloudflare
+  model: "@cf/zai-org/glm-4.7-flash"
+  token_variable: CLOUDFLARE_API_TOKEN
+  neurons_per_million_input: 5500
+  neurons_per_million_output: 36400
+  max_output_tokens: 1500
+  options: {temperature: 0.8}
+
+gpt-oss-20b:
+  url: *cloudflare
+  model: "@cf/openai/gpt-oss-20b"
+  token_variable: CLOUDFLARE_API_TOKEN
+  neurons_per_million_input: 18182
+  neurons_per_million_output: 27273
+  max_output_tokens: 1500
+  options: {temperature: 0.8}

@@ -14,9 +14,10 @@ from som.engine.clock import rng
 from som.engine.events import SOURCE, Draft, Event, Transfer, log_hash
 from som.engine.state import AgentState, TownState, apply
 from som.experiments.scenario import Scenario
+from som.llm.models import ModelSpec
 from som.storage.base import EventStore
 
-LOG_VERSION = 1
+LOG_VERSION = 2
 FIRST_PLACE = "square"
 
 
@@ -25,9 +26,10 @@ class RunHeader(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    version: Literal[1] = LOG_VERSION
+    version: Literal[2] = LOG_VERSION
     seed: int
     mind: str
+    model: ModelSpec | None = None
     scenario: Scenario
     personas: list[Persona]
 

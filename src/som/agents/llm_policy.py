@@ -53,9 +53,11 @@ class LanguageModelPolicy:
     def _ask[T: BaseModel](self, request: ModelRequest, shape: type[T], fallback: T) -> Decision[T]:
         prompt = request.prompt
         for attempt in range(1, ATTEMPTS + 1):
-            answer = self._provider.complete(ModelRequest(request.system, prompt, request.task))
+            reply = self._provider.complete(ModelRequest(request.system, prompt, request.task))
             try:
-                return Decision(shape.model_validate_json(_strip_fence(answer)), "model", attempt)
+                return Decision(
+                    shape.model_validate_json(_strip_fence(reply.text)), "model", attempt
+                )
             except ValidationError as error:
                 problems = "; ".join(
                     f"{'.'.join(map(str, e['loc'])) or 'JSON'}: {e['msg']}"
